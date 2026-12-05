@@ -1,69 +1,194 @@
 import Image from "next/image";
+import Link from "next/link";
+import { HeroVideo } from "@/components/HeroVideo";
+import { ProcessSteps } from "@/components/ProcessSteps";
+import { ProductCard } from "@/components/ProductCard";
+import { products } from "@/data/products";
+import { brand, clients, contact, process, projects, reviews } from "@/data/site";
+import { productImages, projectCover, showroomPhotos, showroomVideo } from "@/lib/media";
 
 export default function Home() {
+  const featured = products.filter((p) => p.featured);
+  const living = products.filter((p) => p.room === "Living Room");
+  const bedroom = products.filter((p) => p.room === "Bedroom");
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <HeroVideo video={showroomVideo} poster={showroomPhotos[0]} />
+
+      {/* What La Casa is */}
+      <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:py-32">
+        <h2 className="font-display text-[clamp(2.25rem,4.5vw,4rem)] text-moss">
+          Sofas, beds and whole interiors, built in Kathmandu by people who measure first.
+        </h2>
+        <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
+          {brand.strengths.map((s) => (
+            <div key={s.title} className="border-t border-ink/15 pt-4">
+              <dt className="font-medium">{s.title}</dt>
+              <dd className="mt-1 text-ink/70">{s.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Rooms */}
+      <section className="mx-auto grid max-w-7xl gap-5 px-5 sm:px-8 md:grid-cols-2">
+        <RoomPanel
+          title="Living room"
+          detail={`${living.length} sofas, couches, chairs and tables`}
+          image={productImages("crescent-curve-sofa")[0]}
+          alt="Crescent Curve Sofa"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+        <RoomPanel
+          title="Bedroom"
+          detail={`${bedroom.length} beds, mattresses, wardrobes and more`}
+          image={productImages("luna-tufted-bed")[0]}
+          alt="Luna Tufted Bed"
+        />
+      </section>
+
+      {/* Featured */}
+      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] text-moss">Chosen by our customers</h2>
+          <Link href="/shop" className="font-medium text-moss underline decoration-brass decoration-2 underline-offset-8">
+            See all {products.length} pieces
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
+          {featured.map((p) => (
+            <li key={p.slug}>
+              <ProductCard product={p} />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Projects */}
+      <section className="bg-stone py-24 lg:py-32">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="font-display max-w-2xl text-[clamp(2rem,4vw,3.5rem)] text-moss">
+              Homes, a clinic and a restaurant we designed
+            </h2>
+            <Link href="/projects" className="font-medium text-moss underline decoration-brass decoration-2 underline-offset-8">
+              All projects
+            </Link>
+          </div>
+          <ul className="mt-12 grid gap-x-5 gap-y-12 md:grid-cols-6">
+            {projects.slice(0, 4).map((project, i) => {
+              const cover = projectCover(project.folder);
+              const wide = i === 0 || i === 3;
+              return (
+                <li key={project.slug} className={wide ? "md:col-span-4" : "md:col-span-2"}>
+                  <Link href={`/projects/${project.slug}`} className="group block">
+                    <div className={`relative overflow-hidden rounded-xl bg-stone-deep ${wide ? "aspect-[16/10]" : "aspect-[4/5] md:aspect-auto md:h-full md:min-h-[20rem]"}`}>
+                      {cover && (
+                        <Image
+                          src={cover.src}
+                          alt={`${project.name}: ${cover.caption}`}
+                          fill
+                          sizes={wide ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"}
+                          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                        />
+                      )}
+                    </div>
+                    <h3 className="font-display mt-4 text-2xl">{project.name}</h3>
+                    <p className="text-ink/65">
+                      {project.scope}
+                      {project.location && `, ${project.location}`}
+                    </p>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <ProcessSteps steps={process} />
+
+      {/* Reviews and clients */}
+      <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+        <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] text-moss">What customers tell us</h2>
+        <ul className="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-3">
+          {reviews.map((r) => (
+            <li key={r.name}>
+              <figure>
+                <blockquote className="text-lg leading-relaxed">{r.text}</blockquote>
+                <figcaption className="mt-3 text-ink/60">{r.name}, on Google</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+
+        <h2 className="mt-24 text-lg font-medium">Hotels, hospitals and schools we have furnished</h2>
+        <ul className="mt-8 grid grid-cols-2 items-center gap-x-8 gap-y-10 sm:grid-cols-4 lg:grid-cols-8">
+          {clients.map((c) => (
+            <li key={c.name} className="relative h-14">
+              <Image
+                src={`/media/clients/${c.file}`}
+                alt={c.name}
+                fill
+                sizes="140px"
+                className="object-contain opacity-70 mix-blend-multiply grayscale transition hover:opacity-100 hover:grayscale-0"
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Visit */}
+      <section className="bg-sisau text-paper">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-24 sm:px-8 lg:grid-cols-2">
+          <div>
+            <h2 className="font-display text-[clamp(2.25rem,4.5vw,4rem)]">Sit on it before you buy it</h2>
+            <p className="mt-6 max-w-md text-paper/80">
+              Try the sofas, feel the fabrics and talk to the people who make them, in Kathmandu or Pokhara.
+            </p>
+            <div className="mt-10 grid gap-8 sm:grid-cols-2">
+              {contact.showrooms.map((s) => (
+                <div key={s.city}>
+                  <h3 className="font-display text-2xl">{s.city}</h3>
+                  <p className="mt-2 text-paper/80">{s.address}</p>
+                  <a href={s.map} className="mt-3 inline-block underline decoration-brass underline-offset-4">
+                    Get directions
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-3">
+            {showroomPhotos.slice(1, 4).map((src, i) => (
+              <div key={src} className={`arch-sm relative aspect-[3/4] overflow-hidden ${i === 1 ? "translate-y-8" : ""}`}>
+                <Image src={src} alt="Inside the La Casa showroom" fill sizes="(max-width: 1024px) 33vw, 16vw" className="object-cover" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function RoomPanel({ title, detail, image, alt }: { title: string; detail: string; image?: string; alt: string }) {
+  return (
+    <Link href="/shop" className="group relative flex aspect-[5/4] flex-col justify-between overflow-hidden rounded-xl bg-stone p-8">
+      <div>
+        <h2 className="font-display text-5xl text-moss">{title}</h2>
+        <p className="mt-2 text-ink/65">{detail}</p>
+      </div>
+      {image && (
+        <div className="absolute inset-x-8 bottom-4 top-1/3">
+          <Image
+            src={image}
+            alt={alt}
+            fill
+            sizes="(max-width: 768px) 90vw, 45vw"
+            className="object-contain object-bottom mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.04]"
+          />
+        </div>
+      )}
+    </Link>
   );
 }

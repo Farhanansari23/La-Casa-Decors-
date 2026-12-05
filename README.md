@@ -1,36 +1,37 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# La Casa Decors website
 
-## Getting Started
+An animated marketing and catalogue site for La Casa Decors, built with Next.js 16.5 (App Router, Cache Components), Tailwind CSS 4 and Motion.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build, prerenders all 72 products and 6 projects
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where the content lives
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| File | Holds |
+| --- | --- |
+| `data/products.ts` | The 72 products from the catalogue sheet, with known site errors fixed. `notes` lists open questions for the owner. |
+| `data/site.ts` | Brand, showrooms, hours, projects, services, process steps, clients and review summaries. |
+| `data/image-manifest.csv` | Every image and video URL from lacasadecors.com. |
+| `data/media.json` | Generated index of the photos saved in `public/media`. |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Refreshing images
 
-## Learn More
+```bash
+node scripts/download-images.mjs     # saves photos into public/media
+node scripts/build-media-index.mjs   # rebuilds data/media.json
+```
 
-To learn more about Next.js, take a look at the following resources:
+The download skips the gallery (duplicates), the 104 MB showroom film, and photos whose file names match Amazon, Etsy, Pinterest or retailer listings. Products left without photos show a "photos on the way" panel.
+The hero uses a 12-second 540p cut of the showroom film at `public/media/brand/showroom-hero.mp4`, made with macOS `avconvert`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Before launch
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Replace the review summaries in `data/site.ts` with the exact Google reviews.
+- Confirm the Kathmandu phone numbers and pick one email address.
+- Swap the palette in `app/globals.css` and the fonts in `app/layout.tsx` for the owner's brand colours and fonts.
+- Get own photos for the 11 products that currently have none.

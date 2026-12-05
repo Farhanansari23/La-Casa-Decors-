@@ -1,0 +1,614 @@
+{
+  "products": {
+    "luxury-mellow": [
+      "/media/products/luxury-mellow/luxury-mellow-1.webp"
+    ],
+    "living-accent-ottoman": [
+      "/media/products/living-accent-ottoman/living-accent-ottoman-1.jpg"
+    ],
+    "luxe-corner-sofa": [
+      "/media/products/luxe-corner-sofa/luxe-corner-sofa-1.png"
+    ],
+    "chaise-lounge": [
+      "/media/products/chaise-lounge/chaise-lounge-1.webp"
+    ],
+    "nordic-cuddler": [
+      "/media/products/nordic-cuddler/nordic-cuddler-1.webp"
+    ],
+    "petal-studio": [
+      "/media/products/petal-studio/petal-studio-1.png"
+    ],
+    "mid-century-luna": [
+      "/media/products/mid-century-luna/mid-century-luna-1.webp"
+    ],
+    "madame-couch": [
+      "/media/products/madame-couch/madame-couch-1.webp"
+    ],
+    "quilton-premium": [
+      "/media/products/quilton-premium/quilton-premium-1.webp"
+    ],
+    "jasper-accent-chair": [
+      "/media/products/jasper-accent-chair/jasper-accent-chair-1.webp"
+    ],
+    "wingback-armchair": [
+      "/media/products/wingback-armchair/wingback-armchair-1.webp"
+    ],
+    "majestic-couch": [
+      "/media/products/majestic-couch/majestic-couch-1.jpg"
+    ],
+    "butterfly-studio": [
+      "/media/products/butterfly-studio/butterfly-studio-1.jpg"
+    ],
+    "chesterfield-couch": [
+      "/media/products/chesterfield-couch/chesterfield-couch-1.jpg",
+      "/media/products/chesterfield-couch/chesterfield-couch-2.jpg"
+    ],
+    "chesterfield-sofa": [
+      "/media/products/chesterfield-sofa/chesterfield-sofa-1.webp"
+    ],
+    "chesterfield-tufted-bed": [
+      "/media/products/chesterfield-tufted-bed/chesterfield-tufted-bed-1.jpg"
+    ],
+    "studio-alfredo": [
+      "/media/products/studio-alfredo/studio-alfredo-1.webp"
+    ],
+    "oslo-lounge": [
+      "/media/products/oslo-lounge/oslo-lounge-1.jpg"
+    ],
+    "classic-alfredo": [
+      "/media/products/classic-alfredo/classic-alfredo-1.webp"
+    ],
+    "studio-stanley": [
+      "/media/products/studio-stanley/studio-stanley-1.jpg",
+      "/media/products/studio-stanley/studio-stanley-2.jpg",
+      "/media/products/studio-stanley/studio-stanley-3.jpg"
+    ],
+    "living-sofa": [
+      "/media/products/living-sofa/living-sofa-1.webp"
+    ],
+    "bumble-couch": [
+      "/media/products/bumble-couch/bumble-couch-1.jpg"
+    ],
+    "mid-century": [
+      "/media/products/mid-century/mid-century-1.jpg"
+    ],
+    "studio-ralph": [
+      "/media/products/studio-ralph/studio-ralph-1.png"
+    ],
+    "quilt-couch": [
+      "/media/products/quilt-couch/quilt-couch-1.png"
+    ],
+    "nesting-table": [
+      "/media/products/nesting-table/nesting-table-1.jpg",
+      "/media/products/nesting-table/nesting-table-2.jpg"
+    ],
+    "round-epoxy-table": [
+      "/media/products/round-epoxy-table/round-epoxy-table-1.jpg"
+    ],
+    "double-decker-round-metal-side-table": [
+      "/media/products/double-decker-round-metal-side-table/double-decker-round-metal-side-table-1.jpg"
+    ],
+    "bubble-sectional-sofa": [
+      "/media/products/bubble-sectional-sofa/bubble-sectional-sofa-1.webp"
+    ],
+    "bella-sofa": [
+      "/media/products/bella-sofa/bella-sofa-1.webp"
+    ],
+    "milano-luxe-sofa": [
+      "/media/products/milano-luxe-sofa/milano-luxe-sofa-1.jpg"
+    ],
+    "bob-the-couch": [
+      "/media/products/bob-the-couch/bob-the-couch-1.webp"
+    ],
+    "mellow-couch": [
+      "/media/products/mellow-couch/mellow-couch-1.jpg"
+    ],
+    "bumble-curve-couch": [
+      "/media/products/bumble-curve-couch/bumble-curve-couch-1.webp"
+    ],
+    "snuggle-chair": [
+      "/media/products/snuggle-chair/snuggle-chair-1.webp"
+    ],
+    "francesca-modern-living-sofa": [
+      "/media/products/francesca-modern-living-sofa/francesca-modern-living-sofa-1.webp"
+    ],
+    "queen-tufted-bed": [
+      "/media/products/queen-tufted-bed/queen-tufted-bed-1.jpg"
+    ],
+    "shapesense-orthopedic-classic-memory": [
+      "/media/products/shapesense-orthopedic-classic-memory/shapesense-orthopedic-classic-memory-1.jpg",
+      "/media/products/shapesense-orthopedic-classic-memory/shapesense-orthopedic-classic-memory-3.jpg"
+    ],
+    "ergotech-ecolatex-classic-mattress": [
+      "/media/products/ergotech-ecolatex-classic-mattress/ergotech-ecolatex-classic-mattress-2.jpg",
+      "/media/products/ergotech-ecolatex-classic-mattress/ergotech-ecolatex-classic-mattress-3.jpg"
+    ],
+    "mirror-wardrobe": [
+      "/media/products/mirror-wardrobe/mirror-wardrobe-1.jpg"
+    ],
+    "royal-sofa": [
+      "/media/products/royal-sofa/royal-sofa-1.webp"
+    ],
+    "microfiber-pillow": [
+      "/media/products/microfiber-pillow/microfiber-pillow-1.jpg",
+      "/media/products/microfiber-pillow/microfiber-pillow-2.jpg",
+      "/media/products/microfiber-pillow/microfiber-pillow-3.jpg"
+    ],
+    "premium-microfiber-pillow": [
+      "/media/products/premium-microfiber-pillow/premium-microfiber-pillow-1.jpg",
+      "/media/products/premium-microfiber-pillow/premium-microfiber-pillow-2.jpg",
+      "/media/products/premium-microfiber-pillow/premium-microfiber-pillow-3.jpg"
+    ],
+    "memory-foam-pillow": [
+      "/media/products/memory-foam-pillow/memory-foam-pillow-1.jpg",
+      "/media/products/memory-foam-pillow/memory-foam-pillow-2.jpg",
+      "/media/products/memory-foam-pillow/memory-foam-pillow-3.jpg",
+      "/media/products/memory-foam-pillow/memory-foam-pillow-4.jpg",
+      "/media/products/memory-foam-pillow/memory-foam-pillow-5.jpg"
+    ],
+    "alex-tufted-bed": [
+      "/media/products/alex-tufted-bed/alex-tufted-bed-1.webp"
+    ],
+    "amal-tufted-bed": [
+      "/media/products/amal-tufted-bed/amal-tufted-bed-1.webp"
+    ],
+    "benito-tufted-bed": [
+      "/media/products/benito-tufted-bed/benito-tufted-bed-1.webp"
+    ],
+    "eva-tufted-bed": [
+      "/media/products/eva-tufted-bed/eva-tufted-bed-1.webp"
+    ],
+    "jade-tufted-bed": [
+      "/media/products/jade-tufted-bed/jade-tufted-bed-1.webp"
+    ],
+    "luna-tufted-bed": [
+      "/media/products/luna-tufted-bed/luna-tufted-bed-1.webp"
+    ],
+    "norah-tufted-bed": [
+      "/media/products/norah-tufted-bed/norah-tufted-bed-1.webp"
+    ],
+    "nube-tufted-bed": [
+      "/media/products/nube-tufted-bed/nube-tufted-bed-1.webp"
+    ],
+    "nuri-tufted-bed": [
+      "/media/products/nuri-tufted-bed/nuri-tufted-bed-1.webp"
+    ],
+    "oscar-tufted-bed": [
+      "/media/products/oscar-tufted-bed/oscar-tufted-bed-1.webp"
+    ],
+    "crescent-curve-sofa": [
+      "/media/products/crescent-curve-sofa/crescent-curve-sofa-1.webp"
+    ],
+    "dexter-couch": [
+      "/media/products/dexter-couch/dexter-couch-1.webp"
+    ],
+    "macy-couch": [
+      "/media/products/macy-couch/macy-couch-1.webp"
+    ],
+    "ruby-curve-sofa": [
+      "/media/products/ruby-curve-sofa/ruby-curve-sofa-1.webp"
+    ],
+    "standford-couch": [
+      "/media/products/standford-couch/standford-couch-1.webp"
+    ],
+    "runway-tufted-bed-series-2": [
+      "/media/products/runway-tufted-bed-series-1/runway-tufted-bed-series-1-1.png"
+    ],
+    "runway-tufted-bed-series-1": [
+      "/media/products/runway-tufted-bed-series-2/runway-tufted-bed-series-2-1.png"
+    ]
+  },
+  "projects": {
+    "exterior-design-bara-nepal": [
+      {
+        "src": "/media/projects/exterior-design-bara-nepal/ext3d-p01-exterior-3d-veiws.jpg",
+        "caption": "Exterior 3d views"
+      },
+      {
+        "src": "/media/projects/exterior-design-bara-nepal/ext3d-p02-north-east-face-front-face.jpg",
+        "caption": "North east face front face"
+      },
+      {
+        "src": "/media/projects/exterior-design-bara-nepal/ext3d-p03-south-east.jpg",
+        "caption": "South east"
+      },
+      {
+        "src": "/media/projects/exterior-design-bara-nepal/ext3d-p04-south-east.jpg",
+        "caption": "South east"
+      },
+      {
+        "src": "/media/projects/exterior-design-bara-nepal/ext3d-p05-north-west.jpg",
+        "caption": "North west"
+      },
+      {
+        "src": "/media/projects/exterior-design-bara-nepal/ext3d-p06-north-west.jpg",
+        "caption": "North west"
+      }
+    ],
+    "exterior-design-birgunj-nepal": [
+      {
+        "src": "/media/projects/exterior-design-birgunj-nepal/exterior-b-north-view.jpg",
+        "caption": "North view"
+      },
+      {
+        "src": "/media/projects/exterior-design-birgunj-nepal/exterior-b-evening-view.jpg",
+        "caption": "Evening view"
+      },
+      {
+        "src": "/media/projects/exterior-design-birgunj-nepal/exterior-b-side-view.jpg",
+        "caption": "Side view"
+      }
+    ],
+    "khumaltar-residence-lalitpur": [
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p01-khumaltar-residence.jpg",
+        "caption": "Khumaltar residence"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p02-ground-floor.jpg",
+        "caption": "Ground floor"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p03-living-room.jpg",
+        "caption": "Living room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p04-living-room.jpg",
+        "caption": "Living room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p05-living-room.jpg",
+        "caption": "Living room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p06-living-room.jpg",
+        "caption": "Living room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p07-lobby.jpg",
+        "caption": "Lobby"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p08-guest-room.jpg",
+        "caption": "Guest room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p09-guest-room.jpg",
+        "caption": "Guest room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p10-toilet.jpg",
+        "caption": "Toilet"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p11-toilet.jpg",
+        "caption": "Toilet"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p12-lobby-area.jpg",
+        "caption": "Lobby area"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p13-stair-wall.jpg",
+        "caption": "Stair wall"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p14-bar-area.jpg",
+        "caption": "Bar area"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p15-bar-area.jpg",
+        "caption": "Bar area"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p16-kitchen.jpg",
+        "caption": "Kitchen"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p17-kitchen.jpg",
+        "caption": "Kitchen"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p18-kitchen.jpg",
+        "caption": "Kitchen"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p19-kitchen.jpg",
+        "caption": "Kitchen"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p20-dinning.jpg",
+        "caption": "Dining"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p21-puja-room.jpg",
+        "caption": "Puja room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p22-puja-room.jpg",
+        "caption": "Puja room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p23-outer-deck.jpg",
+        "caption": "Outer deck"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p24-1-first-floor.jpg",
+        "caption": "First floor"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p25-lobby.jpg",
+        "caption": "Lobby"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p26-family-room.jpg",
+        "caption": "Family room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p27-family-room.jpg",
+        "caption": "Family room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p28-family-room.jpg",
+        "caption": "Family room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p29-family-room.jpg",
+        "caption": "Family room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p30-son-s-room.jpg",
+        "caption": "Son's room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p31-son-s-room.jpg",
+        "caption": "Son's room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p32-son-s-room.jpg",
+        "caption": "Son's room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p33-son-s-room.jpg",
+        "caption": "Son's room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p34-1-son-s-room-toilet.jpg",
+        "caption": "Son's room toilet"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p34-2-son-s-room-toilet.jpg",
+        "caption": "Son's room toilet"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p35-study-room.jpg",
+        "caption": "Study room"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p36-master-bedroom.jpg",
+        "caption": "Master bedroom"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p37-master-bedroom.jpg",
+        "caption": "Master bedroom"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p38-master-bedroom.jpg",
+        "caption": "Master bedroom"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p39-master-bedroom.jpg",
+        "caption": "Master bedroom"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p40-master-bedroom.jpg",
+        "caption": "Master bedroom"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p41-master-bedroom-toilet.jpg",
+        "caption": "Master bedroom toilet"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p42-1-master-bedroom-toilet.jpg",
+        "caption": "Master bedroom toilet"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p42-2-master-bedroom-toilet.jpg",
+        "caption": "Master bedroom toilet"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p43-master-bedroom-toilet.jpg",
+        "caption": "Master bedroom toilet"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p44-master-bedroom-walking-closet.jpg",
+        "caption": "Master bedroom walk in closet"
+      },
+      {
+        "src": "/media/projects/khumaltar-residence-lalitpur/khumaltar-p45-master-bedroom-walking-closet.jpg",
+        "caption": "Master bedroom walk in closet"
+      }
+    ],
+    "sanglaa-residence-tarkeshwor-kathmandu": [
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p01-sanglaa-residence.jpg",
+        "caption": "Sanglaa residence"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p02-1-living-room.jpg",
+        "caption": "Living room"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p02-2-living-room.jpg",
+        "caption": "Living room"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p03-1-dinning.jpg",
+        "caption": "Dining"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p03-2-dinning.jpg",
+        "caption": "Dining"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p04-1-ground-floor-bedroom.jpg",
+        "caption": "Ground floor bedroom"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p04-2-ground-floor-bedroom.jpg",
+        "caption": "Ground floor bedroom"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p05-first-floor-plan.jpg",
+        "caption": "First floor plan"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p06-1-first-floor-bedroom.jpg",
+        "caption": "First floor bedroom"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p06-2-first-floor-bedroom.jpg",
+        "caption": "First floor bedroom"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p07-1-first-floor-bedroom.jpg",
+        "caption": "First floor bedroom"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p07-2-first-floor-bedroom.jpg",
+        "caption": "First floor bedroom"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p08-1-first-floor-bedroom.jpg",
+        "caption": "First floor bedroom"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p08-2-first-floor-bedroom.jpg",
+        "caption": "First floor bedroom"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p09-1-family-room.jpg",
+        "caption": "Family room"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p09-2-family-room.jpg",
+        "caption": "Family room"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p10-1-toilet.jpg",
+        "caption": "Toilet"
+      },
+      {
+        "src": "/media/projects/sanglaa-residence-tarkeshwor-kathmandu/sanglaa-p10-2-toilet.jpg",
+        "caption": "Toilet"
+      }
+    ],
+    "ayla-fine-dining-restaurant": [
+      {
+        "src": "/media/projects/ayla-fine-dining-restaurant/ayla-p01-1-interior-concept-for.jpg",
+        "caption": "Interior concept for"
+      },
+      {
+        "src": "/media/projects/ayla-fine-dining-restaurant/ayla-p02-view.jpg",
+        "caption": "View"
+      },
+      {
+        "src": "/media/projects/ayla-fine-dining-restaurant/ayla-p03-view-3.jpg",
+        "caption": "View"
+      },
+      {
+        "src": "/media/projects/ayla-fine-dining-restaurant/ayla-p04-opposite.jpg",
+        "caption": "Opposite"
+      },
+      {
+        "src": "/media/projects/ayla-fine-dining-restaurant/ayla-p05-view-5.jpg",
+        "caption": "View"
+      },
+      {
+        "src": "/media/projects/ayla-fine-dining-restaurant/ayla-p06-warm-cozy-lighting-meets-traditional-timber-and-pebble-floo.jpg",
+        "caption": "Warm cozy lighting meets traditional timber and pebble floo"
+      }
+    ],
+    "dear-skin": [
+      {
+        "src": "/media/projects/dear-skin/dear-skin-reception.jpg",
+        "caption": "Reception"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-sitting-area.jpg",
+        "caption": "Sitting area"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-overview.jpg",
+        "caption": "Overview"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-consultation-1.jpg",
+        "caption": "Consultation"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-consultation-2.jpg",
+        "caption": "Consultation"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-facial-room-1.jpg",
+        "caption": "Facial room"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-facial-room-2.jpg",
+        "caption": "Facial room"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-head-spa-1.jpg",
+        "caption": "Head spa"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-head-spa-2.jpg",
+        "caption": "Head spa"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-lashes-room-1.jpg",
+        "caption": "Lashes room"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-lashes-room-2.jpg",
+        "caption": "Lashes room"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-laser-room.jpg",
+        "caption": "Laser room"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-nail-extension.jpg",
+        "caption": "Nail extension"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-pedicure.jpg",
+        "caption": "Pedicure"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-kitchen-1.jpg",
+        "caption": "Kitchen"
+      },
+      {
+        "src": "/media/projects/dear-skin/dear-skin-kitchen-2.jpg",
+        "caption": "Kitchen"
+      }
+    ]
+  },
+  "showroom": [
+    "/media/brand/showroom/lacasa-showroom-1-768x1024.jpg",
+    "/media/brand/showroom/lacasa-showroom-2-768x1024.jpg",
+    "/media/brand/showroom/lacasa-showroom-3-768x1024.jpg",
+    "/media/brand/showroom/lacasa-showroom-4-768x1024.jpg",
+    "/media/brand/showroom/lacasa-showroom-5-768x1024.jpg",
+    "/media/brand/showroom/lacasa-showroom-6-768x1024.jpg",
+    "/media/brand/showroom/lacasa-showroom-7-768x1024.jpg",
+    "/media/brand/showroom/lacasa-showroom-8-768x1024.jpg"
+  ],
+  "video": "/media/brand/showroom-hero.mp4",
+  "logo": {
+    "light": "/media/brand/lacasa-logo-light.png",
+    "dark": "/media/brand/lacasa-logo-dark.png"
+  }
+}
