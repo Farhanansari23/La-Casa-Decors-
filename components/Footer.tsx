@@ -30,7 +30,7 @@ export function Footer() {
             <ul className="mt-3 space-y-1 text-paper/80">
               {s.phones.map((p) => (
                 <li key={p}>
-                  <a href={`tel:${p.replace(/\s/g, "")}`} className="inline-block py-1.5 hover:text-paper">
+                  <a href={`tel:${p.replace(/\s/g, "")}`} className="hover:text-paper">
                     {p}
                   </a>
                 </li>
@@ -58,18 +58,18 @@ export function Footer() {
           <ul className="flex flex-wrap gap-x-6 gap-y-2">
             {nav.map((item) => (
               <li key={item.href}>
-                <Link href={item.href} className="inline-block py-1.5 hover:text-paper">
+                <Link href={item.href} className="hover:text-paper">
                   {item.label}
                 </Link>
               </li>
             ))}
             <li>
-              <a href={contact.instagram.url} className="inline-block py-1.5 hover:text-paper">
+              <a href={contact.instagram.url} className="hover:text-paper">
                 Instagram
               </a>
             </li>
             <li>
-              <a href={contact.facebook.url} className="inline-block py-1.5 hover:text-paper">
+              <a href={contact.facebook.url} className="hover:text-paper">
                 Facebook
               </a>
             </li>

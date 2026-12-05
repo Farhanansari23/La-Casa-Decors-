@@ -1,19 +1,24 @@
-// Motion tokens, after Apple's "Designing Fluid Interfaces" (WWDC 2018).
-// Springs start from the current on-screen value, so every animation can be
-// interrupted and redirected. Bounce is kept for motion the visitor threw.
+import type { Transition } from "motion/react";
 
-/** Default UI spring: critically damped, no overshoot (damping 1.0, response ~0.35 s). */
-export const spring = { type: "spring", bounce: 0, duration: 0.35 } as const;
+// One spring vocabulary for the whole site, after Apple's damping + response model.
+// bounce 0 is critically damped: no overshoot, a calm settle. Motion's visualDuration
+// plays the part of Apple's "response": how quickly the value gets there.
 
-/** Slightly quicker spring for small elements such as menus and chips. */
-export const springQuick = { type: "spring", bounce: 0, duration: 0.25 } as const;
+/** Default for anything that appears, moves or resizes. */
+export const settle: Transition = { type: "spring", bounce: 0, visualDuration: 0.4 };
 
-/** After a flick or drag release: a little overshoot (damping ~0.8). */
-export const springMomentum = { type: "spring", bounce: 0.18, duration: 0.4 } as const;
+/** Small, quick changes: chips, thumbnails, menu items. */
+export const snappy: Transition = { type: "spring", bounce: 0, visualDuration: 0.28 };
+
+/** Only after a gesture that carried momentum, such as a swipe in the gallery. */
+export const flick: Transition = { type: "spring", bounce: 0.15, visualDuration: 0.35 };
+
+/** Reduced motion: a short cross-fade, nothing travels. */
+export const fade: Transition = { duration: 0.2, ease: "easeOut" };
 
 /**
- * Where a flick will come to rest, using Apple's exponential decay projection.
- * velocity in px/s; 0.998 feels like normal scrolling.
+ * Where a flick would come to rest, using the exponential decay that iOS scroll
+ * views use (from Apple's "Designing Fluid Interfaces" sample code).
  */
 export function project(velocity: number, decelerationRate = 0.998) {
   return ((velocity / 1000) * decelerationRate) / (1 - decelerationRate);

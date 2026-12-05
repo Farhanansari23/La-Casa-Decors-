@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/data/site";
 import { Suspense } from "react";
@@ -59,7 +60,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
   return (
     <article className="pb-24">
       <header className="mx-auto max-w-7xl px-5 pt-10 sm:px-8">
-        <nav aria-label="Breadcrumb" className="text-ink/65">
+        <nav aria-label="Breadcrumb" className="text-ink/60">
           <Link href="/projects" className="hover:text-moss">
             Projects
           </Link>{" "}
@@ -71,12 +72,12 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
             <p className="text-lg text-ink/80">{project.story}</p>
             <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-ink/15 pt-4">
               <div>
-                <dt className="text-ink/65">Scope</dt>
+                <dt className="text-ink/60">Scope</dt>
                 <dd>{project.scope}</dd>
               </div>
               {project.location && (
                 <div>
-                  <dt className="text-ink/65">Location</dt>
+                  <dt className="text-ink/60">Location</dt>
                   <dd>{project.location}</dd>
                 </div>
               )}
@@ -95,7 +96,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
 
       <ul className="mx-auto mt-5 max-w-[96rem] columns-1 gap-5 px-3 sm:columns-2 sm:px-5 lg:columns-3">
         {rest.map((img) => (
-          <li key={img.src} className="mb-5 break-inside-avoid">
+          <Reveal as="li" key={img.src} className="mb-5 break-inside-avoid">
             <figure>
               <Image
                 src={img.src}
@@ -105,16 +106,16 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="h-auto w-full rounded-lg bg-stone"
               />
-              <figcaption className="mt-2 text-sm text-ink/65">{img.caption}</figcaption>
+              <figcaption className="mt-2 text-sm text-ink/60">{img.caption}</figcaption>
             </figure>
-          </li>
+          </Reveal>
         ))}
       </ul>
 
       <div className="mx-auto mt-24 max-w-7xl px-5 sm:px-8">
-        <Link href={`/projects/${next.slug}`} className="group block border-t border-ink/15 pt-8">
-          <span className="text-ink/65">Next project</span>
-          <span className="font-display mt-2 block text-5xl text-moss group-hover:text-sisau">{next.name}</span>
+        <Link href={`/projects/${next.slug}`} className="press group block border-t border-ink/15 pt-8">
+          <span className="text-ink/60">Next project</span>
+          <span className="font-display mt-2 block text-5xl text-moss transition-colors duration-300 ease-soft group-hover:text-sisau">{next.name}</span>
         </Link>
       </div>
     </article>

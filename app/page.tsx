@@ -3,6 +3,7 @@ import Link from "next/link";
 import { HeroVideo } from "@/components/HeroVideo";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { ProductCard } from "@/components/ProductCard";
+import { Reveal } from "@/components/Reveal";
 import { products } from "@/data/products";
 import { brand, clients, contact, process, projects, reviews } from "@/data/site";
 import { productImages, projectCover, showroomPhotos, showroomVideo } from "@/lib/media";
@@ -18,15 +19,17 @@ export default function Home() {
 
       {/* What La Casa is */}
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:px-8 lg:grid-cols-[1.1fr_1fr] lg:py-32">
-        <h2 className="font-display text-[clamp(2.25rem,4.5vw,4rem)] text-moss">
-          Sofas, beds and whole interiors, built in Kathmandu by people who measure first.
-        </h2>
+        <Reveal>
+          <h2 className="font-display text-[clamp(2.25rem,4.5vw,4rem)] text-moss">
+            Sofas, beds and whole interiors, built in Kathmandu by people who measure first.
+          </h2>
+        </Reveal>
         <dl className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          {brand.strengths.map((s) => (
-            <div key={s.title} className="border-t border-ink/15 pt-4">
+          {brand.strengths.map((s, i) => (
+            <Reveal key={s.title} delay={i * 0.06} className="border-t border-ink/15 pt-4">
               <dt className="font-medium">{s.title}</dt>
               <dd className="mt-1 text-ink/70">{s.text}</dd>
-            </div>
+            </Reveal>
           ))}
         </dl>
       </section>
@@ -56,10 +59,10 @@ export default function Home() {
           </Link>
         </div>
         <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-4">
-          {featured.map((p) => (
-            <li key={p.slug}>
+          {featured.map((p, i) => (
+            <Reveal as="li" key={p.slug} delay={(i % 4) * 0.06}>
               <ProductCard product={p} />
-            </li>
+            </Reveal>
           ))}
         </ul>
       </section>
@@ -80,8 +83,8 @@ export default function Home() {
               const cover = projectCover(project.folder);
               const wide = i === 0 || i === 3;
               return (
-                <li key={project.slug} className={wide ? "md:col-span-4" : "md:col-span-2"}>
-                  <Link href={`/projects/${project.slug}`} className="press-soft group block">
+                <Reveal as="li" key={project.slug} delay={(i % 2) * 0.08} className={wide ? "md:col-span-4" : "md:col-span-2"}>
+                  <Link href={`/projects/${project.slug}`} className="press group block">
                     <div className={`relative overflow-hidden rounded-xl bg-stone-deep ${wide ? "aspect-[16/10]" : "aspect-[4/5] md:aspect-auto md:h-full md:min-h-[20rem]"}`}>
                       {cover && (
                         <Image
@@ -89,7 +92,7 @@ export default function Home() {
                           alt={`${project.name}: ${cover.caption}`}
                           fill
                           sizes={wide ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"}
-                          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                          className="object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.03]"
                         />
                       )}
                     </div>
@@ -99,7 +102,7 @@ export default function Home() {
                       {project.location && `, ${project.location}`}
                     </p>
                   </Link>
-                </li>
+                </Reveal>
               );
             })}
           </ul>
@@ -112,13 +115,13 @@ export default function Home() {
       <section className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
         <h2 className="font-display text-[clamp(2rem,4vw,3.5rem)] text-moss">What customers tell us</h2>
         <ul className="mt-10 grid gap-x-10 gap-y-10 md:grid-cols-3">
-          {reviews.map((r) => (
-            <li key={r.name}>
+          {reviews.map((r, i) => (
+            <Reveal as="li" key={r.name} delay={i * 0.08}>
               <figure>
                 <blockquote className="text-lg leading-relaxed">{r.text}</blockquote>
-                <figcaption className="mt-3 text-ink/65">{r.name}, on Google</figcaption>
+                <figcaption className="mt-3 text-ink/60">{r.name}, on Google</figcaption>
               </figure>
-            </li>
+            </Reveal>
           ))}
         </ul>
 
@@ -131,7 +134,7 @@ export default function Home() {
                 alt={c.name}
                 fill
                 sizes="140px"
-                className="object-contain opacity-70 mix-blend-multiply grayscale transition hover:opacity-100 hover:grayscale-0"
+                className="object-contain opacity-70 mix-blend-multiply grayscale transition duration-500 ease-soft hover:opacity-100 hover:grayscale-0"
               />
             </li>
           ))}
@@ -160,9 +163,11 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-3 gap-3">
             {showroomPhotos.slice(1, 4).map((src, i) => (
-              <div key={src} className={`arch-sm relative aspect-[3/4] overflow-hidden ${i === 1 ? "translate-y-8" : ""}`}>
-                <Image src={src} alt="Inside the La Casa showroom" fill sizes="(max-width: 1024px) 33vw, 16vw" className="object-cover" />
-              </div>
+              <Reveal key={src} delay={i * 0.1} className={i === 1 ? "translate-y-8" : ""}>
+                <div className="arch-sm relative aspect-[3/4] overflow-hidden">
+                  <Image src={src} alt="Inside the La Casa showroom" fill sizes="(max-width: 1024px) 33vw, 16vw" className="object-cover" />
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -173,7 +178,7 @@ export default function Home() {
 
 function RoomPanel({ title, detail, image, alt }: { title: string; detail: string; image?: string; alt: string }) {
   return (
-    <Link href="/shop" className="press-soft group relative flex aspect-[5/4] flex-col justify-between overflow-hidden rounded-xl bg-stone p-8">
+    <Link href="/shop" className="press group relative flex aspect-[5/4] flex-col justify-between overflow-hidden rounded-xl bg-stone p-8">
       <div>
         <h2 className="font-display text-5xl text-moss">{title}</h2>
         <p className="mt-2 text-ink/65">{detail}</p>
@@ -185,7 +190,7 @@ function RoomPanel({ title, detail, image, alt }: { title: string; detail: strin
             alt={alt}
             fill
             sizes="(max-width: 768px) 90vw, 45vw"
-            className="object-contain object-bottom mix-blend-multiply transition-transform duration-700 group-hover:scale-[1.04]"
+            className="object-contain object-bottom mix-blend-multiply transition-transform duration-700 ease-soft group-hover:scale-[1.04]"
           />
         </div>
       )}
