@@ -30,7 +30,7 @@ export default function ContactPage() {
             </ul>
             <a
               href={s.map}
-              className="mt-8 self-start rounded-full bg-moss px-6 py-3 font-medium text-paper hover:bg-moss-soft"
+              className="press mt-8 self-start rounded-full bg-moss px-6 py-3 font-medium text-paper hover:bg-moss-soft"
             >
               Get directions to {s.city}
             </a>
@@ -44,7 +44,7 @@ export default function ContactPage() {
           <dl className="mt-4 space-y-3">
             {contact.hours.map((h) => (
               <div key={h.days}>
-                <dt className="text-ink/60">{h.days}</dt>
+                <dt className="text-ink/65">{h.days}</dt>
                 <dd>{h.time}</dd>
               </div>
             ))}

@@ -81,7 +81,7 @@ export default function Home() {
               const wide = i === 0 || i === 3;
               return (
                 <li key={project.slug} className={wide ? "md:col-span-4" : "md:col-span-2"}>
-                  <Link href={`/projects/${project.slug}`} className="group block">
+                  <Link href={`/projects/${project.slug}`} className="press-soft group block">
                     <div className={`relative overflow-hidden rounded-xl bg-stone-deep ${wide ? "aspect-[16/10]" : "aspect-[4/5] md:aspect-auto md:h-full md:min-h-[20rem]"}`}>
                       {cover && (
                         <Image
@@ -116,7 +116,7 @@ export default function Home() {
             <li key={r.name}>
               <figure>
                 <blockquote className="text-lg leading-relaxed">{r.text}</blockquote>
-                <figcaption className="mt-3 text-ink/60">{r.name}, on Google</figcaption>
+                <figcaption className="mt-3 text-ink/65">{r.name}, on Google</figcaption>
               </figure>
             </li>
           ))}
@@ -173,7 +173,7 @@ export default function Home() {
 
 function RoomPanel({ title, detail, image, alt }: { title: string; detail: string; image?: string; alt: string }) {
   return (
-    <Link href="/shop" className="group relative flex aspect-[5/4] flex-col justify-between overflow-hidden rounded-xl bg-stone p-8">
+    <Link href="/shop" className="press-soft group relative flex aspect-[5/4] flex-col justify-between overflow-hidden rounded-xl bg-stone p-8">
       <div>
         <h2 className="font-display text-5xl text-moss">{title}</h2>
         <p className="mt-2 text-ink/65">{detail}</p>

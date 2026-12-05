@@ -55,13 +55,13 @@ export default function ServicesPage() {
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href={`https://wa.me/${contact.whatsapp.replace("+", "")}?text=${message}`}
-            className="rounded-full bg-moss px-6 py-3 font-medium text-paper hover:bg-moss-soft"
+            className="press rounded-full bg-moss px-6 py-3 font-medium text-paper hover:bg-moss-soft"
           >
             Ask for a quote on WhatsApp
           </a>
           <a
             href={`mailto:${contact.email}?subject=Interior%20design%20quote`}
-            className="rounded-full border border-moss px-6 py-3 font-medium text-moss hover:bg-stone"
+            className="press rounded-full border border-moss px-6 py-3 font-medium text-moss hover:bg-stone"
           >
             Email {contact.email}
           </a>

@@ -59,7 +59,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
   return (
     <article className="pb-24">
       <header className="mx-auto max-w-7xl px-5 pt-10 sm:px-8">
-        <nav aria-label="Breadcrumb" className="text-ink/60">
+        <nav aria-label="Breadcrumb" className="text-ink/65">
           <Link href="/projects" className="hover:text-moss">
             Projects
           </Link>{" "}
@@ -71,12 +71,12 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
             <p className="text-lg text-ink/80">{project.story}</p>
             <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-ink/15 pt-4">
               <div>
-                <dt className="text-ink/60">Scope</dt>
+                <dt className="text-ink/65">Scope</dt>
                 <dd>{project.scope}</dd>
               </div>
               {project.location && (
                 <div>
-                  <dt className="text-ink/60">Location</dt>
+                  <dt className="text-ink/65">Location</dt>
                   <dd>{project.location}</dd>
                 </div>
               )}
@@ -105,7 +105,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="h-auto w-full rounded-lg bg-stone"
               />
-              <figcaption className="mt-2 text-sm text-ink/60">{img.caption}</figcaption>
+              <figcaption className="mt-2 text-sm text-ink/65">{img.caption}</figcaption>
             </figure>
           </li>
         ))}
@@ -113,7 +113,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
 
       <div className="mx-auto mt-24 max-w-7xl px-5 sm:px-8">
         <Link href={`/projects/${next.slug}`} className="group block border-t border-ink/15 pt-8">
-          <span className="text-ink/60">Next project</span>
+          <span className="text-ink/65">Next project</span>
           <span className="font-display mt-2 block text-5xl text-moss group-hover:text-sisau">{next.name}</span>
         </Link>
       </div>

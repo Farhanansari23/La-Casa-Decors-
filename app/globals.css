@@ -39,11 +39,71 @@ body {
   line-height: 1.6;
 }
 
+/*
+  Tracking is size-specific: large display type tightens, small headings stay near 0.
+  Leading tightens as size grows.
+*/
 .font-display {
   font-family: var(--font-gloock), Georgia, serif;
   font-weight: 400;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
+  line-height: 1.1;
+}
+h1.font-display {
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+h2.font-display {
+  letter-spacing: -0.015em;
   line-height: 1.05;
+}
+
+/*
+  Press feedback lives on pointer-down and is instant (100 ms), so a tap
+  answers before the finger lifts.
+*/
+.press {
+  transition:
+    transform 100ms ease-out,
+    background-color 150ms ease-out,
+    border-color 150ms ease-out,
+    color 150ms ease-out;
+}
+.press:active {
+  transform: scale(0.97);
+}
+.press-soft:active {
+  transform: scale(0.985);
+}
+.press-soft {
+  transition: transform 100ms ease-out;
+}
+
+/*
+  The header is a translucent material that content scrolls under, with a soft
+  edge instead of a hard 1px rule.
+*/
+.material-bar {
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .material-bar {
+    background: var(--paper);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .material-bar {
+    background: var(--paper);
+    backdrop-filter: none;
+    box-shadow: 0 1px 0 var(--ink);
+  }
 }
 
 /* The arched top of a sofa back: used for hero and product frames. */
@@ -73,5 +133,9 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  .press:active,
+  .press-soft:active {
+    transform: none;
   }
 }

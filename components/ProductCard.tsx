@@ -18,7 +18,7 @@ export function ProductImage({
   if (!image) {
     return (
       <div className="flex h-full w-full items-end bg-stone-deep p-5">
-        <p className="text-sm text-ink/60">New photos of the {product.name} are on the way. See it in the showroom.</p>
+        <p className="text-sm text-ink/65">New photos of the {product.name} are on the way. See it in the showroom.</p>
       </div>
     );
   }
@@ -36,7 +36,7 @@ export function ProductImage({
 
 export function ProductCard({ product }: { product: Product }) {
   return (
-    <Link href={`/shop/${product.slug}`} className="group block">
+    <Link href={`/shop/${product.slug}`} className="press-soft group block">
       <div className="arch-sm relative aspect-[4/5] overflow-hidden bg-stone transition-colors duration-300 group-hover:bg-stone-deep">
         <ProductImage product={product} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw" />
       </div>
