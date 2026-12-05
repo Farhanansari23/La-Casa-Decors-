@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { contact, getProject, process, services } from "@/data/site";
 
@@ -26,7 +27,7 @@ export default function ServicesPage() {
           {services.map((s, i) => {
             const example = getProject(s.example);
             return (
-              <li key={s.name} className={i % 2 ? "md:mt-24" : ""}>
+              <Reveal as="li" key={s.name} delay={(i % 2) * 0.08} className={i % 2 ? "md:mt-24" : ""}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-stone">
                   <Image src={s.image} alt={s.name} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
                 </div>
@@ -40,7 +41,7 @@ export default function ServicesPage() {
                     See {example.name}
                   </Link>
                 )}
-              </li>
+              </Reveal>
             );
           })}
         </ul>
@@ -55,13 +56,13 @@ export default function ServicesPage() {
         <div className="mt-8 flex flex-wrap gap-3">
           <a
             href={`https://wa.me/${contact.whatsapp.replace("+", "")}?text=${message}`}
-            className="rounded-full bg-moss px-6 py-3 font-medium text-paper hover:bg-moss-soft"
+            className="press rounded-full bg-moss px-6 py-3 font-medium text-paper hover:bg-moss-soft"
           >
             Ask for a quote on WhatsApp
           </a>
           <a
             href={`mailto:${contact.email}?subject=Interior%20design%20quote`}
-            className="rounded-full border border-moss px-6 py-3 font-medium text-moss hover:bg-stone"
+            className="press rounded-full border border-moss px-6 py-3 font-medium text-moss hover:bg-stone"
           >
             Email {contact.email}
           </a>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/data/site";
 import { Suspense } from "react";
@@ -95,7 +96,7 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
 
       <ul className="mx-auto mt-5 max-w-[96rem] columns-1 gap-5 px-3 sm:columns-2 sm:px-5 lg:columns-3">
         {rest.map((img) => (
-          <li key={img.src} className="mb-5 break-inside-avoid">
+          <Reveal as="li" key={img.src} className="mb-5 break-inside-avoid">
             <figure>
               <Image
                 src={img.src}
@@ -107,14 +108,14 @@ async function ProjectDetail({ params }: { params: Promise<{ slug: string }> }) 
               />
               <figcaption className="mt-2 text-sm text-ink/60">{img.caption}</figcaption>
             </figure>
-          </li>
+          </Reveal>
         ))}
       </ul>
 
       <div className="mx-auto mt-24 max-w-7xl px-5 sm:px-8">
-        <Link href={`/projects/${next.slug}`} className="group block border-t border-ink/15 pt-8">
+        <Link href={`/projects/${next.slug}`} className="press group block border-t border-ink/15 pt-8">
           <span className="text-ink/60">Next project</span>
-          <span className="font-display mt-2 block text-5xl text-moss group-hover:text-sisau">{next.name}</span>
+          <span className="font-display mt-2 block text-5xl text-moss transition-colors duration-300 ease-soft group-hover:text-sisau">{next.name}</span>
         </Link>
       </div>
     </article>

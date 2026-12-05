@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
 import { brand } from "@/data/site";
 import { showroomPhotos } from "@/lib/media";
 
@@ -57,9 +58,11 @@ export default function AboutPage() {
         </div>
         <ul className="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
           {showroomPhotos.slice(1).map((src, i) => (
-            <li key={src} className={`relative aspect-[3/4] overflow-hidden rounded-lg bg-stone ${i % 2 ? "md:mt-12" : ""}`}>
-              <Image src={src} alt="Furniture on display in the La Casa showroom" fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover" />
-            </li>
+            <Reveal as="li" key={src} delay={(i % 4) * 0.06} className={i % 2 ? "md:mt-12" : ""}>
+              <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-stone">
+                <Image src={src} alt="Furniture on display in the La Casa showroom" fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover" />
+              </div>
+            </Reveal>
           ))}
         </ul>
       </section>

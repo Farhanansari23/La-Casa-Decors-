@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 
 // The one orchestrated motion on the site: the full-bleed showroom film
 // narrows into the arched outline of a sofa back as the visitor scrolls.
@@ -10,13 +10,18 @@ export function HeroVideo({ video, poster }: { video: string | null; poster?: st
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
+  // A critically damped spring sits between the wheel and the frame, so uneven
+  // scroll input (mouse wheels step in notches) reads as one continuous glide.
+  const progress = useSpring(scrollYProgress, { stiffness: 260, damping: 40, mass: 0.6, restDelta: 0.0005 });
 
-  const width = useTransform(scrollYProgress, [0, 0.7], ["100%", "62%"]);
-  const height = useTransform(scrollYProgress, [0, 0.7], ["100%", "78%"]);
-  const radius = useTransform(scrollYProgress, [0, 0.7], ["0px 0px 0px 0px", "999px 999px 16px 16px"]);
-  const headlineY = useTransform(scrollYProgress, [0, 0.5], ["0%", "-40%"]);
-  const headlineOpacity = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
-  const captionOpacity = useTransform(scrollYProgress, [0.55, 0.8], [0, 1]);
+  const width = useTransform(progress, [0, 0.7], ["100%", "62%"]);
+  const height = useTransform(progress, [0, 0.7], ["100%", "78%"]);
+  const radius = useTransform(progress, [0, 0.7], ["0px 0px 0px 0px", "999px 999px 16px 16px"]);
+  // The film settles back slightly as it narrows, like a picture set into a wall.
+  const filmScale = useTransform(progress, [0, 0.7], [1.08, 1]);
+  const headlineY = useTransform(progress, [0, 0.5], ["0%", "-40%"]);
+  const headlineOpacity = useTransform(progress, [0, 0.35], [1, 0]);
+  const captionOpacity = useTransform(progress, [0.55, 0.8], [0, 1]);
 
   const media = video ? (
     <video
@@ -50,7 +55,9 @@ export function HeroVideo({ video, poster }: { video: string | null; poster?: st
           style={{ width, height, borderRadius: radius }}
           className="relative overflow-hidden bg-moss"
         >
-          {media}
+          <motion.div style={{ scale: filmScale }} className="h-full w-full">
+            {media}
+          </motion.div>
           <motion.div style={{ y: headlineY, opacity: headlineOpacity }} className="absolute inset-0">
             <HeroText />
           </motion.div>
@@ -69,14 +76,14 @@ export function HeroVideo({ video, poster }: { video: string | null; poster?: st
 function HeroText() {
   return (
     <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/70 via-ink/10 to-transparent p-6 pb-14 text-paper sm:p-12 sm:pb-16">
-      <h1 className="font-display max-w-4xl text-[clamp(3.25rem,9vw,8.5rem)]">Crafted in Nepal, made for your home</h1>
+      <h1 className="font-display max-w-4xl text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.98]">Crafted in Nepal, made for your home</h1>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/shop" className="rounded-full bg-paper px-6 py-3 font-medium text-moss hover:bg-stone">
+        <Link href="/shop" className="press rounded-full bg-paper px-6 py-3 font-medium text-moss hover:bg-stone">
           Shop furniture
         </Link>
         <Link
           href="/services"
-          className="rounded-full border border-paper/60 px-6 py-3 font-medium text-paper hover:bg-paper/10"
+          className="press rounded-full border border-paper/60 px-6 py-3 font-medium text-paper backdrop-blur-md hover:bg-paper/15"
         >
           Plan an interior
         </Link>

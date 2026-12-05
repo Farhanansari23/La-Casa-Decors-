@@ -30,7 +30,7 @@ export default function ContactPage() {
             </ul>
             <a
               href={s.map}
-              className="mt-8 self-start rounded-full bg-moss px-6 py-3 font-medium text-paper hover:bg-moss-soft"
+              className="press mt-8 self-start rounded-full bg-moss px-6 py-3 font-medium text-paper hover:bg-moss-soft"
             >
               Get directions to {s.city}
             </a>

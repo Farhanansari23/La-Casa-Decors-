@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react";
+import { settle } from "@/lib/motion";
 
 type Step = { title: string; text: string };
 
@@ -37,6 +38,7 @@ export function ProcessSteps({ steps }: { steps: Step[] }) {
               <motion.p
                 initial={false}
                 animate={{ opacity: on ? 1 : 0.35 }}
+                transition={settle}
                 className="mt-2 max-w-md text-paper/80"
               >
                 {step.text}

@@ -89,11 +89,11 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
           <div className="mt-8 flex flex-wrap gap-3">
             <a
               href={`https://wa.me/${contact.whatsapp.replace("+", "")}?text=${message}`}
-              className="rounded-full bg-moss px-6 py-3 font-medium text-paper hover:bg-moss-soft"
+              className="press rounded-full bg-moss px-6 py-3 font-medium text-paper hover:bg-moss-soft"
             >
               Order on WhatsApp
             </a>
-            <Link href="/contact" className="rounded-full border border-moss px-6 py-3 font-medium text-moss hover:bg-stone">
+            <Link href="/contact" className="press rounded-full border border-moss px-6 py-3 font-medium text-moss hover:bg-stone">
               Visit a showroom
             </Link>
           </div>

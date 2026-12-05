@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "@/components/Reveal";
 import { projects } from "@/data/site";
 import { projectCover, projectImages } from "@/lib/media";
 
@@ -22,10 +23,10 @@ export default function ProjectsPage() {
           const images = projectImages(project.folder);
           const cover = projectCover(project.folder);
           return (
-            <li key={project.slug}>
+            <Reveal as="li" key={project.slug}>
               <Link
                 href={`/projects/${project.slug}`}
-                className={`group grid items-end gap-8 lg:grid-cols-[1.6fr_1fr] ${i % 2 ? "lg:[&>*:first-child]:order-2 lg:grid-cols-[1fr_1.6fr]" : ""}`}
+                className={`press group grid items-end gap-8 lg:grid-cols-[1.6fr_1fr] ${i % 2 ? "lg:[&>*:first-child]:order-2 lg:grid-cols-[1fr_1.6fr]" : ""}`}
               >
                 <div className="relative aspect-[16/10] overflow-hidden rounded-xl bg-stone">
                   {cover && (
@@ -35,7 +36,7 @@ export default function ProjectsPage() {
                       fill
                       preload={i === 0}
                       sizes="(max-width: 1024px) 100vw, 60vw"
-                      className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      className="object-cover transition-transform duration-700 ease-soft group-hover:scale-[1.03]"
                     />
                   )}
                 </div>
@@ -48,7 +49,7 @@ export default function ProjectsPage() {
                   </p>
                 </div>
               </Link>
-            </li>
+            </Reveal>
           );
         })}
       </ul>

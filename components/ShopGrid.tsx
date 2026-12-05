@@ -1,7 +1,8 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { fade, settle } from "@/lib/motion";
 import { productTypes, typePlural, type Product, type ProductType } from "@/data/products";
 
 type Sort = "featured" | "low" | "high";
@@ -9,6 +10,7 @@ type Sort = "featured" | "low" | "high";
 export function ShopGrid({ products, cards }: { products: Product[]; cards: Record<string, ReactNode> }) {
   const [type, setType] = useState<ProductType | "All">("All");
   const [sort, setSort] = useState<Sort>("featured");
+  const reduce = useReducedMotion();
 
   const shown = useMemo(() => {
     const list = type === "All" ? products : products.filter((p) => p.type === type);
@@ -26,7 +28,7 @@ export function ShopGrid({ products, cards }: { products: Product[]; cards: Reco
         type="button"
         aria-pressed={on}
         onClick={() => setType(value)}
-        className={`rounded-full border px-4 py-1.5 text-[0.95rem] transition-colors ${on ? "border-moss bg-moss text-paper" : "border-ink/20 hover:border-moss"}`}
+        className={`press min-h-11 rounded-full border px-4 py-2 text-[0.95rem] sm:min-h-9 sm:py-1.5 ${on ? "border-moss bg-moss text-paper" : "border-ink/20 hover:border-moss"}`}
       >
         {label} <span className={on ? "text-paper/60" : "text-ink/45"}>{count}</span>
       </button>
@@ -50,7 +52,7 @@ export function ShopGrid({ products, cards }: { products: Product[]; cards: Reco
           <select
             value={sort}
             onChange={(e) => setSort(e.target.value as Sort)}
-            className="rounded-full border border-ink/20 bg-paper px-4 py-1.5 text-ink"
+            className="min-h-11 rounded-full border border-ink/20 bg-paper px-4 py-1.5 text-ink sm:min-h-9"
           >
             <option value="featured">By room</option>
             <option value="low">Price, low to high</option>
@@ -63,16 +65,18 @@ export function ShopGrid({ products, cards }: { products: Product[]; cards: Reco
         {shown.length} {shown.length === 1 ? "piece" : "pieces"}
       </p>
 
-      <motion.ul layout className="mt-6 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
+      <motion.ul layout={!reduce} transition={settle} className="mt-6 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
         <AnimatePresence mode="popLayout" initial={false}>
           {shown.map((p) => (
             <motion.li
               key={p.slug}
-              layout
-              initial={{ opacity: 0, scale: 0.96 }}
+              // Cards spring to their new place when the filter or sort changes, so the
+              // eye can follow a piece instead of the grid snapping. Reduced motion fades.
+              layout={!reduce}
+              initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.25 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.94, transition: { duration: 0.15 } }}
+              transition={reduce ? fade : settle}
             >
               {cards[p.slug]}
             </motion.li>

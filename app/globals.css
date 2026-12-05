@@ -33,17 +33,113 @@ html {
   color: var(--ink);
 }
 
+/*
+  Motion tokens. Springs live in lib/motion.ts; these curves are for the few
+  CSS transitions (hover and press) so both feel like one system.
+  --ease-out is the curve iOS uses for sheets: a fast start that settles softly.
+*/
+:root {
+  --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-press: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@theme inline {
+  --ease-soft: var(--ease-out);
+}
+
 body {
   font-family: var(--font-hanken), system-ui, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.6;
+  letter-spacing: 0;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
 }
 
+/* Size-specific tracking: small text opens up a touch, body stays at 0. */
+.text-sm,
+.text-xs {
+  letter-spacing: 0.01em;
+}
+
+/*
+  Display type tightens as it grows, and leading tightens with it.
+  The em-based clamp keeps a 2rem heading near -0.01em and an 8rem hero near -0.03em.
+*/
 .font-display {
   font-family: var(--font-gloock), Georgia, serif;
   font-weight: 400;
-  letter-spacing: -0.01em;
-  line-height: 1.05;
+  letter-spacing: clamp(-0.03em, calc(-0.004em - 0.35vw), -0.01em);
+  line-height: 1.04;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p,
+blockquote,
+dd {
+  text-wrap: pretty;
+}
+
+/*
+  Press feedback lands on pointer-down, not on release, and springs back on lift.
+  Used on every pill button and on cards.
+*/
+.press {
+  transition:
+    transform 160ms var(--ease-press),
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.press:active {
+  transform: scale(0.97);
+  transition-duration: 80ms;
+}
+
+/*
+  The header is a translucent material: content scrolls underneath it, and a
+  soft scroll-edge shadow replaces the hard divider once the page moves.
+*/
+.material {
+  background: color-mix(in oklab, var(--paper) 72%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+.material-edge {
+  box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 6%, transparent);
+  transition: box-shadow 300ms var(--ease-out);
+}
+.material-edge[data-scrolled="true"] {
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--ink) 8%, transparent),
+    0 8px 24px -12px color-mix(in oklab, var(--ink) 18%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .material {
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .material {
+    background: var(--paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .material-edge,
+  .material-edge[data-scrolled="true"] {
+    box-shadow: 0 1px 0 var(--ink);
+  }
 }
 
 /* The arched top of a sofa back: used for hero and product frames. */
@@ -73,5 +169,10 @@ body {
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  /* Keep the press as a brightness cue instead of a scale. */
+  .press:active {
+    transform: none;
+    opacity: 0.8;
   }
 }
