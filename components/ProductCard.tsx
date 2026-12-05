@@ -18,7 +18,7 @@ export function ProductImage({
   if (!image) {
     return (
       <div className="flex h-full w-full items-end bg-stone-deep p-5">
-        <p className="text-sm text-ink/60">New photos of the {product.name} are on the way. See it in the showroom.</p>
+        <p className="text-sm text-ink/65">New photos of the {product.name} are on the way. See it in the showroom.</p>
       </div>
     );
   }

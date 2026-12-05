@@ -63,7 +63,7 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
 
   return (
     <div className="mx-auto max-w-7xl px-5 pt-10 pb-24 sm:px-8">
-      <nav aria-label="Breadcrumb" className="text-ink/60">
+      <nav aria-label="Breadcrumb" className="text-ink/65">
         <Link href="/shop" className="hover:text-moss">
           Furniture
         </Link>{" "}
@@ -78,11 +78,11 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
           <p className="mt-4 text-2xl">
             {priceLabel(product)}
             {product.was && (
-              <span className="ml-3 text-lg text-ink/50 line-through">Rs {product.was.toLocaleString("en-IN")}</span>
+              <span className="ml-3 text-lg text-ink/65 line-through">Rs {product.was.toLocaleString("en-IN")}</span>
             )}
           </p>
           {product.priceFrom !== product.priceTo && (
-            <p className="mt-1 text-ink/60">The price depends on the size or number of seats you choose.</p>
+            <p className="mt-1 text-ink/65">The price depends on the size or number of seats you choose.</p>
           )}
           <p className="mt-6 max-w-lg text-lg text-ink/80">{product.summary}</p>
 
@@ -102,7 +102,7 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
             <dl className="mt-12 divide-y divide-ink/10 border-y border-ink/10">
               {specs.map(([label, value]) => (
                 <div key={label} className="grid gap-1 py-4 sm:grid-cols-[8rem_1fr]">
-                  <dt className="text-ink/60">{label}</dt>
+                  <dt className="text-ink/65">{label}</dt>
                   <dd>{value}</dd>
                 </div>
               ))}

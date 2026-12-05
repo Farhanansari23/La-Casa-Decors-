@@ -41,10 +41,10 @@ export default function ProjectsPage() {
                   )}
                 </div>
                 <div>
-                  <p className="text-ink/60">{project.kinds.join(", ")}</p>
+                  <p className="text-ink/65">{project.kinds.join(", ")}</p>
                   <h2 className="font-display mt-2 text-4xl text-moss sm:text-5xl">{project.name}</h2>
                   <p className="mt-3 text-ink/75">{project.story}</p>
-                  <p className="mt-4 text-ink/60">
+                  <p className="mt-4 text-ink/65">
                     {images.length} photos{project.location && `, ${project.location}`}
                   </p>
                 </div>

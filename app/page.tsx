@@ -119,7 +119,7 @@ export default function Home() {
             <Reveal as="li" key={r.name} delay={i * 0.08}>
               <figure>
                 <blockquote className="text-lg leading-relaxed">{r.text}</blockquote>
-                <figcaption className="mt-3 text-ink/60">{r.name}, on Google</figcaption>
+                <figcaption className="mt-3 text-ink/65">{r.name}, on Google</figcaption>
               </figure>
             </Reveal>
           ))}

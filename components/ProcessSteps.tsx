@@ -25,19 +25,19 @@ export function ProcessSteps({ steps }: { steps: Step[] }) {
         return (
           <li key={step.title} className="grid grid-cols-[3.5rem_1fr] gap-4">
             <span
-              className={`font-display text-4xl transition-colors duration-500 ${on ? "text-brass" : "text-paper/25"}`}
+              className={`font-display text-4xl transition-colors duration-500 ${on ? "text-brass" : "text-paper/55"}`}
               aria-hidden="true"
             >
               {i + 1}
             </span>
             <div>
-              <h3 className={`font-display text-3xl transition-colors duration-500 ${on ? "text-paper" : "text-paper/35"}`}>
+              <h3 className={`font-display text-3xl transition-colors duration-500 ${on ? "text-paper" : "text-paper/55"}`}>
                 <span className="sr-only">Step {i + 1}: </span>
                 {step.title}
               </h3>
               <motion.p
                 initial={false}
-                animate={{ opacity: on ? 1 : 0.35 }}
+                animate={{ opacity: on ? 1 : 0.75 }}
                 transition={settle}
                 className="mt-2 max-w-md text-paper/80"
               >

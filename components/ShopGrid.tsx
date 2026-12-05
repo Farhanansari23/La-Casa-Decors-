@@ -30,7 +30,7 @@ export function ShopGrid({ products, cards }: { products: Product[]; cards: Reco
         onClick={() => setType(value)}
         className={`press min-h-11 rounded-full border px-4 py-2 text-[0.95rem] sm:min-h-9 sm:py-1.5 ${on ? "border-moss bg-moss text-paper" : "border-ink/20 hover:border-moss"}`}
       >
-        {label} <span className={on ? "text-paper/60" : "text-ink/45"}>{count}</span>
+        {label} <span className={on ? "text-paper/60" : "text-ink/65"}>{count}</span>
       </button>
     );
   };
@@ -42,7 +42,7 @@ export function ShopGrid({ products, cards }: { products: Product[]; cards: Reco
           <div className="flex flex-wrap gap-2">{chip("All", "Everything")}</div>
           {productTypes.map((group) => (
             <div key={group.room} className="flex flex-wrap items-center gap-2">
-              <span className="mr-2 w-28 text-ink/60">{group.room}</span>
+              <span className="mr-2 w-28 text-ink/65">{group.room}</span>
               {group.types.map((t) => chip(t, typePlural[t]))}
             </div>
           ))}
@@ -61,7 +61,7 @@ export function ShopGrid({ products, cards }: { products: Product[]; cards: Reco
         </label>
       </div>
 
-      <p className="mt-6 text-ink/60" aria-live="polite">
+      <p className="mt-6 text-ink/65" aria-live="polite">
         {shown.length} {shown.length === 1 ? "piece" : "pieces"}
       </p>
 
