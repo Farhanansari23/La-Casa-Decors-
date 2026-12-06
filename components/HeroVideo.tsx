@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import BlurText from "@/components/BlurText";
 import { useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 
@@ -116,7 +117,9 @@ function PlayPause({ playing, onToggle }: { playing: boolean; onToggle: () => vo
 function HeroText() {
   return (
     <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/70 via-ink/10 to-transparent p-6 pb-14 text-paper sm:p-12 sm:pb-16">
-      <h1 className="font-display max-w-4xl text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.98]">Crafted in Nepal, made for your home</h1>
+      <h1 className="font-display max-w-4xl text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.98]">
+        <BlurText text="Crafted in Nepal, made for your home" animateBy="words" trigger="load" direction="bottom" />
+      </h1>
       <div className="mt-8 flex flex-wrap gap-3">
         <Link href="/shop" className="btn press bg-moss text-paper hover:bg-moss/90">
           Shop furniture
