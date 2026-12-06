@@ -1,4 +1,4 @@
-import { GlassLink } from "@/components/GlassLink";
+import { ButtonLink } from "@/components/ButtonLink";
 
 export default function NotFound() {
   return (
@@ -6,10 +6,10 @@ export default function NotFound() {
       <h1 className="font-display text-[clamp(2.75rem,6vw,5.5rem)] text-moss">This page has moved or no longer exists</h1>
       <p className="mt-6 max-w-lg text-lg text-ink/75">The piece or project you were looking for is not here. Browse the full range or our projects instead.</p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <GlassLink href="/shop">Browse furniture</GlassLink>
-        <GlassLink href="/projects" variant="secondary">
+        <ButtonLink href="/shop">Browse furniture</ButtonLink>
+        <ButtonLink href="/projects" variant="secondary">
           See projects
-        </GlassLink>
+        </ButtonLink>
       </div>
     </div>
   );

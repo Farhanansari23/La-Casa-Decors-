@@ -13,9 +13,9 @@ export function AddToCart({ slug }: { slug: string }) {
 
   return (
     <>
-      <GlassButton material="tinted" size="lg" onClick={() => addToCart(slug)} className="bg-moss text-paper">
+      <button type="button" onClick={() => addToCart(slug)} className="btn press bg-moss text-paper hover:bg-moss/90">
         Add to cart
-      </GlassButton>
+      </button>
       <AnimatePresence initial={false}>
         {qty > 0 && (
           <motion.span
