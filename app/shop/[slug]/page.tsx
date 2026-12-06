@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
+import { AddToCart } from "@/components/AddToCart";
 import { ProductCard } from "@/components/ProductCard";
 import { ProductGallery } from "@/components/ProductGallery";
 import { getProduct, priceLabel, products, typePlural } from "@/data/products";
@@ -87,16 +88,22 @@ async function ProductDetail({ params }: { params: Promise<{ slug: string }> }) 
           <p className="mt-6 max-w-lg text-lg text-ink/80">{product.summary}</p>
 
           <div className="mt-8 flex flex-wrap gap-3">
+            <AddToCart slug={product.slug} />
+          </div>
+          <p className="mt-4 text-ink/65">
+            Questions first?{" "}
             <a
               href={`https://wa.me/${contact.whatsapp.replace("+", "")}?text=${message}`}
-              className="press rounded-full bg-moss px-6 py-3 font-medium text-paper hover:bg-moss-soft"
+              className="underline decoration-brass underline-offset-4 hover:text-moss"
             >
-              Order on WhatsApp
-            </a>
-            <Link href="/contact" className="press rounded-full border border-moss px-6 py-3 font-medium text-moss hover:bg-stone">
-              Visit a showroom
+              Ask on WhatsApp
+            </a>{" "}
+            or{" "}
+            <Link href="/contact" className="underline decoration-brass underline-offset-4 hover:text-moss">
+              visit a showroom
             </Link>
-          </div>
+            .
+          </p>
 
           {specs.length > 0 && (
             <dl className="mt-12 divide-y divide-ink/10 border-y border-ink/10">

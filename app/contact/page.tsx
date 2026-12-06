@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { contact } from "@/data/site";
+import { GlassLink } from "@/components/GlassLink";
 
 export const metadata: Metadata = {
   title: "Visit us",
@@ -16,7 +17,7 @@ export default function ContactPage() {
 
       <div className="mt-16 grid gap-5 md:grid-cols-2">
         {contact.showrooms.map((s) => (
-          <section key={s.city} className="arch-sm flex flex-col bg-stone px-8 pt-24 pb-10">
+          <section key={s.city} className="arch-sm flex min-w-0 flex-col bg-stone px-6 pt-24 pb-10 sm:px-8">
             <h2 className="font-display text-5xl text-moss">{s.city}</h2>
             <p className="mt-4 text-lg">{s.address}</p>
             <ul className="mt-4 space-y-1">
@@ -28,12 +29,9 @@ export default function ContactPage() {
                 </li>
               ))}
             </ul>
-            <a
-              href={s.map}
-              className="press mt-8 self-start rounded-full bg-moss px-6 py-3 font-medium text-paper hover:bg-moss-soft"
-            >
-              Get directions to {s.city}
-            </a>
+            <div className="mt-8 flex">
+              <GlassLink href={s.map}>Get directions</GlassLink>
+            </div>
           </section>
         ))}
       </div>

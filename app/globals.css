@@ -1,6 +1,13 @@
 @import "tailwindcss";
 
 /*
+  The site has one light theme. Without this, Tailwind's dark: follows the device's
+  dark mode, and Liquid Glass UI (which ships dark: styles) would turn dark on a light page.
+  Same switch the kit's own site uses: dark: applies only under data-theme="dark".
+*/
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/*
   La Casa palette, taken from the materials the workshop uses.
   Swap these for the owner's brand colours once they are supplied.
 */
@@ -31,6 +38,16 @@
 html {
   background: var(--paper);
   color: var(--ink);
+}
+
+/*
+  Nothing may scroll the page sideways on a phone. The glass controls draw a canvas a few
+  pixels larger than themselves (for their shadow and bend), which pokes past the screen
+  edge at the right of the header. clip, unlike hidden, keeps the sticky header working.
+*/
+html,
+body {
+  overflow-x: clip;
 }
 
 /*
@@ -103,45 +120,6 @@ dd {
   transition-duration: 80ms;
 }
 
-/*
-  The header is a translucent material: content scrolls underneath it, and a
-  soft scroll-edge shadow replaces the hard divider once the page moves.
-*/
-.material {
-  background: color-mix(in oklab, var(--paper) 72%, transparent);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
-}
-.material-edge {
-  box-shadow: 0 1px 0 color-mix(in oklab, var(--ink) 6%, transparent);
-  transition: box-shadow 300ms var(--ease-out);
-}
-.material-edge[data-scrolled="true"] {
-  box-shadow:
-    0 1px 0 color-mix(in oklab, var(--ink) 8%, transparent),
-    0 8px 24px -12px color-mix(in oklab, var(--ink) 18%, transparent);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .material {
-    background: var(--paper);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-}
-
-@media (prefers-contrast: more) {
-  .material {
-    background: var(--paper);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-  .material-edge,
-  .material-edge[data-scrolled="true"] {
-    box-shadow: 0 1px 0 var(--ink);
-  }
-}
-
 /* The arched top of a sofa back: used for hero and product frames. */
 .arch {
   border-radius: 999px 999px 0.75rem 0.75rem / 50vw 50vw 0.75rem 0.75rem;
@@ -174,5 +152,47 @@ dd {
   .press:active {
     transform: none;
     opacity: 0.8;
+  }
+}
+
+/*
+  Page transitions (app/template.tsx). The old page leaves fast so it does not
+  compete; the new one rises a short way and settles. The header holds still as
+  the anchor, and clicks pass through the overlay.
+*/
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(.page-exit) {
+  animation: 150ms var(--ease-press) both page-fade reverse;
+}
+::view-transition-new(.page-enter) {
+  animation:
+    260ms var(--ease-out) 90ms both page-fade,
+    420ms var(--ease-out) both page-rise;
+}
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes page-rise {
+  from {
+    translate: 0 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(.page-enter) {
+    animation: 150ms ease-out both page-fade;
   }
 }

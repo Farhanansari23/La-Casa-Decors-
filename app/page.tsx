@@ -178,13 +178,15 @@ export default function Home() {
 
 function RoomPanel({ title, detail, image, alt }: { title: string; detail: string; image?: string; alt: string }) {
   return (
-    <Link href="/shop" className="press group relative flex aspect-[5/4] flex-col justify-between overflow-hidden rounded-xl bg-stone p-8">
+    // The photo sits in the flow under the text, never over it: on a narrow phone the text
+    // wraps taller, and the photo takes a fixed height below instead of overlapping.
+    <Link href="/shop" className="press group flex flex-col overflow-hidden rounded-xl bg-stone p-6 sm:p-8 md:aspect-[5/4]">
       <div>
-        <h2 className="font-display text-5xl text-moss">{title}</h2>
+        <h2 className="font-display text-4xl text-moss sm:text-5xl">{title}</h2>
         <p className="mt-2 text-ink/65">{detail}</p>
       </div>
       {image && (
-        <div className="absolute inset-x-8 bottom-4 top-1/3">
+        <div className="relative mt-6 h-56 sm:h-72 md:mt-4 md:h-auto md:min-h-0 md:flex-1">
           <Image
             src={image}
             alt={alt}

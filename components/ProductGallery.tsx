@@ -97,7 +97,7 @@ export function ProductGallery({ images, name }: { images: string[]; name: strin
         </AnimatePresence>
 
         {many && (
-          <p className="material pointer-events-none absolute right-4 bottom-4 rounded-full px-3 py-1 text-sm tabular-nums text-ink/80" aria-hidden="true">
+          <p className="pointer-events-none absolute right-4 bottom-4 rounded-full bg-ink/60 px-3 py-1 text-sm tabular-nums text-paper" aria-hidden="true">
             {current + 1} / {images.length}
           </p>
         )}

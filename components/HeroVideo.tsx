@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { GlassButton } from "@/components/liquid-glass";
 import { useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 
@@ -59,7 +60,7 @@ export function HeroVideo({ video, poster }: { video: string | null; poster?: st
 
   if (reduce) {
     return (
-      <section className="relative h-[85svh] overflow-hidden bg-moss">
+      <section className="relative -mt-15 h-[85svh] overflow-hidden bg-moss">
         {media}
         <HeroText />
         {control}
@@ -68,7 +69,7 @@ export function HeroVideo({ video, poster }: { video: string | null; poster?: st
   }
 
   return (
-    <section ref={ref} className="relative h-[220svh] bg-paper">
+    <section ref={ref} className="relative -mt-15 h-[220svh] bg-paper">
       <div className="sticky top-0 flex h-svh items-end justify-center overflow-hidden pb-[4svh]">
         <motion.div
           style={{ width, height, borderRadius: radius }}
@@ -98,16 +99,19 @@ export function HeroVideo({ video, poster }: { video: string | null; poster?: st
 // (WCAG 2.2.2). A real button, 44 x 44, with a text label for screen readers.
 function PlayPause({ playing, onToggle }: { playing: boolean; onToggle: () => void }) {
   return (
-    <button
-      type="button"
-      onClick={onToggle}
-      className="press absolute right-4 bottom-4 z-10 flex size-11 items-center justify-center rounded-full bg-ink/55 text-paper backdrop-blur-md hover:bg-ink/70 sm:right-6 sm:bottom-6"
-    >
-      <span className="sr-only">{playing ? "Pause showroom video" : "Play showroom video"}</span>
-      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
-        {playing ? <path d="M4 2.5h2.5v11H4zM9.5 2.5H12v11H9.5z" /> : <path d="M4.5 2.2v11.6L13.5 8z" />}
-      </svg>
-    </button>
+    <div className="absolute right-4 bottom-4 z-10 sm:right-6 sm:bottom-6">
+      <GlassButton
+        size="lg"
+        tint={0.25}
+        onClick={onToggle}
+        aria-label={playing ? "Pause showroom video" : "Play showroom video"}
+        className="w-12 !px-0 text-paper"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
+          {playing ? <path d="M4 2.5h2.5v11H4zM9.5 2.5H12v11H9.5z" /> : <path d="M4.5 2.2v11.6L13.5 8z" />}
+        </svg>
+      </GlassButton>
+    </div>
   );
 }
 
@@ -116,15 +120,13 @@ function HeroText() {
     <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/70 via-ink/10 to-transparent p-6 pb-14 text-paper sm:p-12 sm:pb-16">
       <h1 className="font-display max-w-4xl text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.98]">Crafted in Nepal, made for your home</h1>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/shop" className="press rounded-full bg-paper px-6 py-3 font-medium text-moss hover:bg-stone">
-          Shop furniture
-        </Link>
-        <Link
-          href="/services"
-          className="press rounded-full border border-paper/60 px-6 py-3 font-medium text-paper backdrop-blur-md hover:bg-paper/15"
-        >
-          Plan an interior
-        </Link>
+        {/* The main action in moss; the second in clear glass, where the video bends through it. */}
+        <GlassButton asChild material="tinted" size="lg" className="bg-moss text-paper">
+          <Link href="/shop">Shop furniture</Link>
+        </GlassButton>
+        <GlassButton asChild size="lg" className="text-ink">
+          <Link href="/services">Plan an interior</Link>
+        </GlassButton>
       </div>
     </div>
   );

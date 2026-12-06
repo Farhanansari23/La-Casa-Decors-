@@ -24,6 +24,12 @@ export const contact = {
   whatsappDisplay: "+977 980 113 6644",
   instagram: { handle: "@lacasadecors.np", url: "https://www.instagram.com/lacasadecors.np/" },
   facebook: { handle: "lacasadecorsnepal", url: "https://www.facebook.com/lacasadecorsnepal" },
+  // From the checkout page of the current site (6 December 2026).
+  bank: {
+    name: "NIC Asia Bank Ltd",
+    accountName: "Feather Ventures Private Limited",
+    accountNumber: "2494150063929002",
+  },
   hours: [
     { days: "Sunday to Friday", time: "10:30 AM to 7:00 PM" },
     { days: "Saturday", time: "11:00 AM to 6:00 PM" },
