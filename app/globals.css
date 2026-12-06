@@ -120,6 +120,24 @@ dd {
   transition-duration: 80ms;
 }
 
+/*
+  Solid pill for actions inside the page. Glass stays on the header only: glass
+  buttons closer than ~6px melt into one body (the kit's COHESION), so page buttons
+  scrolling under the header would melt into it. Pair with .press.
+*/
+.btn {
+  display: inline-flex;
+  height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding-inline: 1.5rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 4px 12px -4px rgb(0 0 0 / 0.18);
+}
+
 /* The arched top of a sofa back: used for hero and product frames. */
 .arch {
   border-radius: 999px 999px 0.75rem 0.75rem / 50vw 50vw 0.75rem 0.75rem;

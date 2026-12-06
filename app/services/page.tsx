@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Reveal } from "@/components/Reveal";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { contact, getProject, process, services } from "@/data/site";
-import { GlassLink } from "@/components/GlassLink";
+import { ButtonLink } from "@/components/ButtonLink";
 
 export const metadata: Metadata = {
   title: "Interior design",
@@ -55,12 +55,12 @@ export default function ServicesPage() {
           Tell us about your space and we will arrange a site visit
         </h2>
         <div className="mt-8 flex flex-wrap gap-3">
-          <GlassLink href={`https://wa.me/${contact.whatsapp.replace("+", "")}?text=${message}`}>
+          <ButtonLink href={`https://wa.me/${contact.whatsapp.replace("+", "")}?text=${message}`}>
             Ask for a quote on WhatsApp
-          </GlassLink>
-          <GlassLink href={`mailto:${contact.email}?subject=Interior%20design%20quote`} variant="secondary">
+          </ButtonLink>
+          <ButtonLink href={`mailto:${contact.email}?subject=Interior%20design%20quote`} variant="secondary">
             Email {contact.email}
-          </GlassLink>
+          </ButtonLink>
         </div>
       </section>
     </>

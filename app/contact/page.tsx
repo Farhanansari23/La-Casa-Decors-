@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { contact } from "@/data/site";
-import { GlassLink } from "@/components/GlassLink";
+import { ButtonLink } from "@/components/ButtonLink";
 
 export const metadata: Metadata = {
   title: "Visit us",
@@ -30,7 +30,7 @@ export default function ContactPage() {
               ))}
             </ul>
             <div className="mt-8 flex">
-              <GlassLink href={s.map}>Get directions</GlassLink>
+              <ButtonLink href={s.map}>Get directions</ButtonLink>
             </div>
           </section>
         ))}

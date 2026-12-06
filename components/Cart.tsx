@@ -9,7 +9,6 @@ import { contact } from "@/data/site";
 import { cartTotals, clearCart, setQty, useCart, type CartLine } from "@/lib/cart";
 import { productImages } from "@/lib/media";
 import { fade, settle } from "@/lib/motion";
-import { GlassButton } from "@/components/liquid-glass";
 
 // The server has no cart, so render a skeleton until the browser's copy is read
 // instead of flashing "your cart is empty".
@@ -67,9 +66,9 @@ function Empty() {
     <div className="mt-10 rounded-2xl bg-stone px-8 py-16 text-center">
       <p className="text-lg">Your cart is empty.</p>
       <div className="mt-6 flex justify-center">
-        <GlassButton asChild material="tinted" size="lg" className="bg-moss text-paper">
-          <Link href="/shop">Browse furniture</Link>
-        </GlassButton>
+        <Link href="/shop" className="btn press bg-moss text-paper hover:bg-moss/90">
+          Browse furniture
+        </Link>
       </div>
     </div>
   );
@@ -170,9 +169,9 @@ export function CartView() {
 
       <Summary cart={cart}>
         <div className="mt-6 grid">
-          <GlassButton asChild material="tinted" size="lg" className="bg-moss text-paper">
-            <Link href="/checkout">Check out</Link>
-          </GlassButton>
+          <Link href="/checkout" className="btn press bg-moss text-paper hover:bg-moss/90">
+            Check out
+          </Link>
         </div>
         <Link href="/shop" className="mt-3 block text-center text-ink/65 underline underline-offset-4 hover:text-moss">
           Keep shopping
@@ -322,9 +321,9 @@ export function CheckoutView() {
             Placing the order opens WhatsApp with your order filled in. Send it, and we call to confirm size, fabric and
             delivery before anything is made.
           </p>
-          <GlassButton type="submit" material="tinted" size="lg" className="mt-6 w-full bg-moss text-paper">
+          <button type="submit" className="btn press bg-moss text-paper hover:bg-moss/90 mt-6 w-full">
             Place order
-          </GlassButton>
+          </button>
         </div>
       </div>
 
@@ -390,11 +389,9 @@ function Confirmation({ placed }: { placed: Placed }) {
         WhatsApp should have opened with your order. Press send there, and we call you to confirm the details.
       </p>
       <div className="mt-6 flex">
-        <GlassButton asChild material="tinted" size="lg" className="bg-moss text-paper">
-          <a href={placed.whatsapp} target="_blank" rel="noopener">
-            Open WhatsApp again
-          </a>
-        </GlassButton>
+        <a href={placed.whatsapp} target="_blank" rel="noopener" className="btn press bg-moss text-paper hover:bg-moss/90">
+          Open WhatsApp again
+        </a>
       </div>
       {placed.payment === "bank" && (
         <div className="mt-10 border-t border-ink/15 pt-6 text-ink/80">

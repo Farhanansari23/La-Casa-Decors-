@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { GlassButton } from "@/components/liquid-glass";
 import { useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 
@@ -100,17 +99,16 @@ export function HeroVideo({ video, poster }: { video: string | null; poster?: st
 function PlayPause({ playing, onToggle }: { playing: boolean; onToggle: () => void }) {
   return (
     <div className="absolute right-4 bottom-4 z-10 sm:right-6 sm:bottom-6">
-      <GlassButton
-        size="lg"
-        tint={0.25}
+      <button
+        type="button"
         onClick={onToggle}
         aria-label={playing ? "Pause showroom video" : "Play showroom video"}
-        className="w-12 !px-0 text-paper"
+        className="press grid h-12 w-12 place-items-center rounded-full bg-ink/40 text-paper backdrop-blur-md hover:bg-ink/55"
       >
         <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor">
           {playing ? <path d="M4 2.5h2.5v11H4zM9.5 2.5H12v11H9.5z" /> : <path d="M4.5 2.2v11.6L13.5 8z" />}
         </svg>
-      </GlassButton>
+      </button>
     </div>
   );
 }
@@ -120,13 +118,12 @@ function HeroText() {
     <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/70 via-ink/10 to-transparent p-6 pb-14 text-paper sm:p-12 sm:pb-16">
       <h1 className="font-display max-w-4xl text-[clamp(3.25rem,9vw,8.5rem)] leading-[0.98]">Crafted in Nepal, made for your home</h1>
       <div className="mt-8 flex flex-wrap gap-3">
-        {/* The main action in moss; the second in clear glass, where the video bends through it. */}
-        <GlassButton asChild material="tinted" size="lg" className="bg-moss text-paper">
-          <Link href="/shop">Shop furniture</Link>
-        </GlassButton>
-        <GlassButton asChild size="lg" className="text-ink">
-          <Link href="/services">Plan an interior</Link>
-        </GlassButton>
+        <Link href="/shop" className="btn press bg-moss text-paper hover:bg-moss/90">
+          Shop furniture
+        </Link>
+        <Link href="/services" className="btn press bg-paper text-ink hover:bg-paper/90">
+          Plan an interior
+        </Link>
       </div>
     </div>
   );
